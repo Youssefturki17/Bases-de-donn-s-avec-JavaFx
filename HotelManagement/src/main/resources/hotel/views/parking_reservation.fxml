@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="hotel.controllers.ParkingReservationController"
+      style="-fx-padding: 20; -fx-spacing: 15; -fx-background-color: #ecf0f1;">
+
+    <HBox style="-fx-spacing: 10;">
+        <Label text="📍 RÉSERVATIONS PARKING" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="labelTotal" text="Total: 0" style="-fx-text-fill: #7f8c8d;"/>
+    </HBox>
+
+    <TableView fx:id="tableParking" style="-fx-font-size: 11;" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colPlace" text="Place" prefWidth="100"/>
+            <TableColumn fx:id="colClient" text="Client" prefWidth="150"/>
+            <TableColumn fx:id="colImmatriculation" text="Immatriculation" prefWidth="120"/>
+            <TableColumn fx:id="colDebut" text="Début" prefWidth="100"/>
+            <TableColumn fx:id="colFin" text="Fin" prefWidth="100"/>
+            <TableColumn fx:id="colMontant" text="Montant (DT)" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <VBox style="-fx-padding: 15; -fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-spacing: 10;">
+        <Label text="Nouvelle Réservation Parking" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        
+        <HBox style="-fx-spacing: 10;">
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Place:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="comboParking" prefWidth="150"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Réservation:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="comboReservation" prefWidth="150"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Immatriculation:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <TextField fx:id="fieldImmatriculation" promptText="TN 123 TN"/>
+            </VBox>
+        </HBox>
+
+        <HBox style="-fx-spacing: 10;">
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Date Début:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <DatePicker fx:id="dateDebut" onAction="#calculerMontant"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Date Fin:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <DatePicker fx:id="dateFin" onAction="#calculerMontant"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Montant (DT):" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <TextField fx:id="fieldMontant" promptText="0.00" disable="true"/>
+            </VBox>
+        </HBox>
+
+        <HBox style="-fx-spacing: 10; -fx-padding: 10 0 0 0;">
+            <Button text="➕ Ajouter" onAction="#ajouter" styleClass="btn-success" prefWidth="120"/>
+            <Button text="🗑️ Supprimer" onAction="#supprimer" styleClass="btn-danger" prefWidth="120"/>
+        </HBox>
+    </VBox>
+
+</VBox>

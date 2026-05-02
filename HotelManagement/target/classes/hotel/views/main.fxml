@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane fx:id="mainPane" xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="hotel.controllers.MainController">
+
+    <!-- Left Sidebar Navigation -->
+    <left>
+        <VBox styleClass="sidebar" style="-fx-min-width: 200; -fx-background-color: #2c3e50; -fx-padding: 15;">
+            <Label text="GESTION HÔTEL" style="-fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold;" 
+                   VBox.vgrow="NEVER"/>
+            <Separator style="-fx-padding: 10 0;"/>
+            
+            <!-- Sections de navigation -->
+            <Label text="Tableau de Bord" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12; -fx-font-weight: bold; -fx-padding: 10 0 5 0;"/>
+            <Button text="📊 Dashboard" onAction="#showDashboard" styleClass="nav-button"/>
+            
+            <Label text="Gestion Hôtel" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12; -fx-font-weight: bold; -fx-padding: 15 0 5 0;"/>
+            <Button text="🛏️  Chambres" onAction="#showChambres" styleClass="nav-button"/>
+            <Button text="👥 Clients" onAction="#showClients" styleClass="nav-button"/>
+            <Button text="📅 Réservations" onAction="#showReservations" styleClass="nav-button"/>
+            <Button text="📄 Factures" onAction="#showFactures" styleClass="nav-button"/>
+            
+            <Label text="Services" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12; -fx-font-weight: bold; -fx-padding: 15 0 5 0;"/>
+
+            <Button text="🏊 Équipements" onAction="#showEquipements" styleClass="nav-button"/>
+
+            
+            <Label text="Parking &amp; Stock" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12; -fx-font-weight: bold; -fx-padding: 15 0 5 0;"/>
+            <Button text="🅿️  Parking" onAction="#showParking" styleClass="nav-button"/>
+
+            <Button text="📦 Inventaire" onAction="#showInventaire" styleClass="nav-button"/>
+
+            
+            <Label text="Ressources Humaines" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12; -fx-font-weight: bold; -fx-padding: 15 0 5 0;"/>
+            <Button text="👨‍💼 Employés" onAction="#showEmployes" styleClass="nav-button"/>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="❌ Quitter" style="-fx-padding: 10; -fx-text-fill: #e74c3c;" onAction="#handleQuit" 
+                    styleClass="nav-button-quit" VBox.vgrow="NEVER"/>
+        </VBox>
+    </left>
+
+    <!-- Center Content Area - Dynamically loaded -->
+    <center>
+        <VBox style="-fx-background-color: #ecf0f1; -fx-padding: 20;"/>
+    </center>
+
+</BorderPane>

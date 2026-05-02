@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="hotel.controllers.ServiceController"
+      style="-fx-padding: 20; -fx-spacing: 15; -fx-background-color: #ecf0f1;">
+
+    <!-- Titre -->
+    <HBox style="-fx-spacing: 10;">
+        <Label text="🛎️ GESTION DES SERVICES" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="labelTotal" text="Total: 0" style="-fx-text-fill: #7f8c8d;"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="tableService" style="-fx-font-size: 11;" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colReservation" text="Réservation" prefWidth="100"/>
+            <TableColumn fx:id="colType" text="Type de Service" prefWidth="150"/>
+            <TableColumn fx:id="colDescription" text="Description" prefWidth="200"/>
+            <TableColumn fx:id="colPrix" text="Prix (DT)" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <!-- Formulaire -->
+    <VBox style="-fx-padding: 15; -fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-spacing: 10;">
+        <Label text="Ajouter un Service" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        
+        <HBox style="-fx-spacing: 10;">
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Réservation:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="comboReservation" prefWidth="200"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Type:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="comboType" prefWidth="200"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Prix (DT):" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <TextField fx:id="fieldPrix" promptText="Ex: 50.00"/>
+            </VBox>
+        </HBox>
+
+        <VBox style="-fx-spacing: 5;">
+            <Label text="Description:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+            <TextArea fx:id="fieldDescription" prefRowCount="3" wrapText="true" promptText="Description du service"/>
+        </VBox>
+
+        <HBox style="-fx-spacing: 10; -fx-padding: 10 0 0 0;">
+            <Button text="➕ Ajouter" onAction="#ajouter" styleClass="btn-success" prefWidth="100"/>
+            <Button text="✏️ Modifier" onAction="#modifier" styleClass="btn-warning" prefWidth="100"/>
+            <Button text="🗑️ Supprimer" onAction="#supprimer" styleClass="btn-danger" prefWidth="100"/>
+        </HBox>
+    </VBox>
+
+</VBox>

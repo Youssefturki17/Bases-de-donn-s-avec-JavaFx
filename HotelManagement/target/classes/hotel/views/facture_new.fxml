@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="hotel.controllers.FactureController"
+      style="-fx-padding: 20; -fx-spacing: 15; -fx-background-color: #ecf0f1;">
+
+    <!-- Titre -->
+    <HBox style="-fx-spacing: 10;">
+        <Label text="📄 GESTION DES FACTURES" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="labelRevenuTotal" text="Revenu: 0.00 DT" style="-fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+        <Label fx:id="labelTotal" text="Total: 0" style="-fx-text-fill: #7f8c8d; -fx-padding: 0 0 0 20;"/>
+    </HBox>
+
+    <!-- Filtrage -->
+    <HBox style="-fx-spacing: 10; -fx-padding: 10; -fx-background-color: white; -fx-border-radius: 5;">
+        <Label text="Filtrer par statut:" style="-fx-text-fill: #2c3e50;"/>
+        <ComboBox fx:id="comboFiltre" prefWidth="150" onAction="#chargerFactures"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="✅ Rafraîchir" onAction="#chargerFactures" styleClass="btn-primary"/>
+        <Button text="📥 Exporter" onAction="#exporterFactures" styleClass="btn-secondary"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="tableFacture" style="-fx-font-size: 11;" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colClient" text="Client" prefWidth="120"/>
+            <TableColumn fx:id="colChambre" text="Chambre" prefWidth="100"/>
+            <TableColumn fx:id="colMontantChambre" text="Chambre" prefWidth="100"/>
+            <TableColumn fx:id="colMontantServices" text="Services" prefWidth="100"/>
+            <TableColumn fx:id="colTotal" text="Total (DT)" prefWidth="100"/>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="100"/>
+            <TableColumn fx:id="colStatut" text="Statut" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <!-- Actions -->
+    <HBox style="-fx-spacing: 10; -fx-padding: 10; -fx-background-color: white; -fx-border-radius: 5;">
+        <Button text="👁️ Voir détails" onAction="#afficherDetails" styleClass="btn-primary" prefWidth="150"/>
+        <Button text="✅ Marquer payée" onAction="#marquerPayee" styleClass="btn-success" prefWidth="150"/>
+        <Button text="🗑️ Supprimer" onAction="#supprimer" styleClass="btn-danger" prefWidth="150"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Cliquez sur une facture pour voir les détails" style="-fx-text-fill: #7f8c8d;"/>
+    </HBox>
+
+</VBox>

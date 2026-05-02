@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="hotel.controllers.ReservationEquipementController"
+      style="-fx-padding: 20; -fx-spacing: 15; -fx-background-color: #ecf0f1;">
+
+    <HBox style="-fx-spacing: 10;">
+        <Label text="⚽ RÉSERVATIONS ÉQUIPEMENTS" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="labelTotal" text="Total: 0" style="-fx-text-fill: #7f8c8d;"/>
+    </HBox>
+
+    <TableView fx:id="tableEquipement" style="-fx-font-size: 11;" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colEquipement" text="Équipement" prefWidth="120"/>
+            <TableColumn fx:id="colClient" text="Client" prefWidth="120"/>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="100"/>
+            <TableColumn fx:id="colHeure" text="Heure" prefWidth="100"/>
+            <TableColumn fx:id="colDuree" text="Durée (h)" prefWidth="80"/>
+            <TableColumn fx:id="colPersonnes" text="Personnes" prefWidth="80"/>
+            <TableColumn fx:id="colMontant" text="Montant (DT)" prefWidth="100"/>
+            <TableColumn fx:id="colStatut" text="Statut" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <VBox style="-fx-padding: 15; -fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-spacing: 10;">
+        <Label text="Nouvelle Réservation" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        
+        <HBox style="-fx-spacing: 10;">
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Équipement:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="comboEquipement" prefWidth="150"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Client:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="comboClient" prefWidth="150"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Statut:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="comboStatut" prefWidth="150"/>
+            </VBox>
+        </HBox>
+
+        <HBox style="-fx-spacing: 10;">
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Date:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <DatePicker fx:id="dateUtilisation"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Heure Début:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <TextField fx:id="fieldHeureDebut" promptText="HH:mm"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Heure Fin:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <TextField fx:id="fieldHeureFin" promptText="HH:mm" onAction="#calculerMontant"/>
+            </VBox>
+        </HBox>
+
+        <HBox style="-fx-spacing: 10;">
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Nombre Personnes:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <Spinner fx:id="spinnerPersonnes" />
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Montant (DT):" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <TextField fx:id="fieldMontant" promptText="0.00" disable="true"/>
+            </VBox>
+        </HBox>
+
+        <HBox style="-fx-spacing: 10; -fx-padding: 10 0 0 0;">
+            <Button text="➕ Ajouter" onAction="#ajouter" styleClass="btn-success" prefWidth="120"/>
+            <Button text="✏️ Modifier" onAction="#modifier" styleClass="btn-warning" prefWidth="120"/>
+            <Button text="🗑️ Supprimer" onAction="#supprimer" styleClass="btn-danger" prefWidth="120"/>
+        </HBox>
+    </VBox>
+
+</VBox>

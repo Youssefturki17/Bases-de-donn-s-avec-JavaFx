@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="hotel.controllers.EmployeController"
+      style="-fx-padding: 20; -fx-spacing: 15; -fx-background-color: #ecf0f1;">
+
+    <!-- Titre -->
+    <HBox style="-fx-spacing: 10;">
+        <Label text="👨‍💼 GESTION DES EMPLOYÉS" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="labelTotal" text="Total: 0" style="-fx-text-fill: #7f8c8d;"/>
+    </HBox>
+
+    <!-- Recherche -->
+    <HBox style="-fx-spacing: 10; -fx-padding: 10; -fx-background-color: white; -fx-border-radius: 5;">
+        <TextField fx:id="fieldRecherche" promptText="Rechercher par nom, poste..." HBox.hgrow="ALWAYS"/>
+        <Button text="🔍 Chercher" onAction="#rechercher" styleClass="btn-primary"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="tableEmploye" style="-fx-font-size: 11;" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colNom" text="Nom" prefWidth="100"/>
+            <TableColumn fx:id="colPrenom" text="Prénom" prefWidth="100"/>
+            <TableColumn fx:id="colPoste" text="Poste" prefWidth="120"/>
+            <TableColumn fx:id="colSalaire" text="Salaire" prefWidth="100"/>
+            <TableColumn fx:id="colStatut" text="Statut" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <!-- Formulaire -->
+    <VBox style="-fx-padding: 15; -fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-spacing: 10;">
+        <Label text="Formulaire Employé" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        
+        <HBox style="-fx-spacing: 10;">
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Nom:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <TextField fx:id="fieldNom" promptText="Nom"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Prénom:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <TextField fx:id="fieldPrenom" promptText="Prénom"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Email:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <TextField fx:id="fieldEmail" promptText="email@exemple.com"/>
+            </VBox>
+        </HBox>
+
+        <HBox style="-fx-spacing: 10;">
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Téléphone:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <TextField fx:id="fieldTelephone" promptText="+216 XX XXX XXX"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Poste:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="comboPoste" prefWidth="150"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Salaire:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <TextField fx:id="fieldSalaire" promptText="1000.00"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Statut:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="comboStatut" prefWidth="100"/>
+            </VBox>
+        </HBox>
+
+        <HBox style="-fx-spacing: 10; -fx-padding: 10 0 0 0;">
+            <Button text="➕ Ajouter" onAction="#ajouter" styleClass="btn-success" prefWidth="100"/>
+            <Button text="✏️ Modifier" onAction="#modifier" styleClass="btn-warning" prefWidth="100"/>
+            <Button text="🗑️ Supprimer" onAction="#supprimer" styleClass="btn-danger" prefWidth="100"/>
+            <Button text="🧹 Vider" onAction="#viderFormulaire" styleClass="btn-secondary" prefWidth="100"/>
+        </HBox>
+    </VBox>
+
+</VBox>

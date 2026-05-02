@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="hotel.controllers.CategorieInventaireController"
+      style="-fx-padding: 20; -fx-spacing: 15; -fx-background-color: #ecf0f1;">
+
+    <HBox style="-fx-spacing: 10;">
+        <Label text="📋 CATÉGORIES INVENTAIRE" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="labelTotal" text="Total: 0" style="-fx-text-fill: #7f8c8d;"/>
+    </HBox>
+
+    <HBox style="-fx-spacing: 10; -fx-padding: 10; -fx-background-color: white; -fx-border-radius: 5;">
+        <TextField fx:id="fieldRecherche" promptText="Rechercher..." HBox.hgrow="ALWAYS"/>
+        <Button text="🔍 Chercher" onAction="#rechercher" styleClass="btn-primary"/>
+    </HBox>
+
+    <TableView fx:id="tableCategorie" style="-fx-font-size: 11;" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="70"/>
+            <TableColumn fx:id="colNom" text="Nom" prefWidth="300"/>
+        </columns>
+    </TableView>
+
+    <VBox style="-fx-padding: 15; -fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-spacing: 10;">
+        <HBox style="-fx-spacing: 10;">
+            <VBox HBox.hgrow="ALWAYS" style="-fx-spacing: 5;">
+                <Label text="Nom:" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <TextField fx:id="fieldNom" promptText="Nom de la catégorie"/>
+            </VBox>
+        </HBox>
+        <HBox style="-fx-spacing: 10; -fx-padding: 10 0 0 0;">
+            <Button text="➕ Ajouter" onAction="#ajouter" styleClass="btn-success" prefWidth="100"/>
+            <Button text="✏️ Modifier" onAction="#modifier" styleClass="btn-warning" prefWidth="100"/>
+            <Button text="🗑️ Supprimer" onAction="#supprimer" styleClass="btn-danger" prefWidth="100"/>
+            <Button text="🧹 Vider" onAction="#viderFormulaire" styleClass="btn-secondary" prefWidth="100"/>
+        </HBox>
+    </VBox>
+
+</VBox>
